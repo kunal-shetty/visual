@@ -1,0 +1,35 @@
+# Supabase project configuration
+
+[db]
+port = 5432
+major_version = 15
+
+[db.seed]
+sql_paths = ["./seeds"]
+
+[auth]
+enable_signup = true
+email_max_frequency = "1 per minute"
+sms_max_frequency = "1 per minute"
+email_change_token_oidc = false
+email_change_confirmation_required = true
+
+[auth.email]
+enable_confirmations = true
+double_confirm_changes = true
+enable_recovery = true
+
+[auth.sms]
+enable_signup = false
+enable_confirmations = false
+enable_recovery = false
+
+[functions."presentation-generator"]
+verify_jwt = true
+
+[realtime]
+enabled = true
+max_bytes_per_second = 1000000
+
+[storage]
+file_size_limit = 52428800

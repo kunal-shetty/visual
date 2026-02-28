@@ -1,0 +1,77 @@
+{
+  "project_id": "your_project_id",
+  "db": {
+    "major_version": 15,
+    "shadow_database_name": null,
+    "pooler": {
+      "enabled": false
+    }
+  },
+  "api": {
+    "enabled": true,
+    "schemas": [
+      "public",
+      "graphql_public"
+    ],
+    "extra_search_path": [
+      "public",
+      "extensions"
+    ],
+    "max_rows": 1000
+  },
+  "realtime": {
+    "enabled": true,
+    "max_bytes_per_second": 1048576,
+    "max_concurrent_users": 200,
+    "max_payload_bytes": 262144
+  },
+  "auth": {
+    "enabled": true,
+    "email": {
+      "enabled": true,
+      "otp_expiry_seconds": 3600,
+      "double_confirm_changes": true,
+      "confirmations_for_login": false,
+      "templates": {
+        "invite": {
+          "subject": "You have been invited",
+          "content_type": "text/html; charset=utf-8"
+        },
+        "magic_link": {
+          "subject": "Your magic link",
+          "content_type": "text/html; charset=utf-8"
+        },
+        "change_email_for_new_email": {
+          "subject": "Confirm your new email",
+          "content_type": "text/html; charset=utf-8"
+        },
+        "change_email": {
+          "subject": "Confirm email change",
+          "content_type": "text/html; charset=utf-8"
+        },
+        "recovery": {
+          "subject": "Reset your password",
+          "content_type": "text/html; charset=utf-8"
+        },
+        "confirmation": {
+          "subject": "Confirm your signup",
+          "content_type": "text/html; charset=utf-8"
+        }
+      }
+    },
+    "hook": {
+      "mfa_verification_attempt": {
+        "enabled": false,
+        "uri": ""
+      },
+      "custom_access_token": {
+        "enabled": false,
+        "uri": ""
+      },
+      "custom_sms_provider": {
+        "enabled": false,
+        "uri": ""
+      }
+    }
+  }
+}
