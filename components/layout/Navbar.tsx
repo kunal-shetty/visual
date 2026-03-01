@@ -21,7 +21,7 @@ export default function Navbar() {
         </Link>
 
         <MagneticButton
-          href="/dashboard/new"
+          href="/dashboard"
           className="px-5 py-2 rounded-full bg-[#00d9ff] text-black text-sm font-semibold cursor-pointer"
         >
           Get Started

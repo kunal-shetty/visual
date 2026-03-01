@@ -1,88 +1,82 @@
 import { NextRequest, NextResponse } from 'next/server'
-
-// Mock presentations data
-const mockPresentations = [
-  {
-    id: '1',
-    title: 'AI in Healthcare',
-    topic: 'Machine learning applications in medical diagnosis',
-    theme: 'dark',
-    audience: 'executive',
-    tone: 'professional',
-    status: 'generated',
-    slideCount: 7,
-    created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    generated_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: '2',
-    title: 'Climate Change Solutions',
-    topic: 'Renewable energy and sustainability',
-    theme: 'light',
-    audience: 'student',
-    tone: 'casual',
-    status: 'generated',
-    slideCount: 12,
-    created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-    generated_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-]
+import { createClient } from '@/lib/supabase/server'
 
 export async function GET(request: NextRequest) {
   try {
-    // In a real implementation, you would:
-    // 1. Get the user ID from the session/auth
-    // 2. Query the database for user's presentations
-    // 3. Return the data
+    const supabase = await createClient()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const { data: presentations, error: dbError } = await supabase
+      .from('presentations')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+
+    if (dbError) {
+      throw dbError
+    }
 
     return NextResponse.json({
-      presentations: mockPresentations,
-      total: mockPresentations.length,
+      presentations: presentations || [],
+      total: presentations?.length || 0,
     })
   } catch (error) {
     console.error('Failed to fetch presentations:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch presentations' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to fetch presentations' }, { status: 500 })
   }
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { title, topic, theme = 'dark', audience, tone } = body
+    const supabase = await createClient()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
 
-    if (!title) {
-      return NextResponse.json(
-        { error: 'Title is required' },
-        { status: 400 }
-      )
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // In a real implementation:
-    // 1. Save to database
-    // 2. Return the new presentation
+    const body = await request.json()
+    const { title, topic, theme = 'dark', audience = 'general', tone = 'professional', duration = '5-10 min', include_images = false } = body
 
-    const newPresentation = {
-      id: `pres_${Date.now()}`,
-      title,
-      topic,
-      theme,
-      audience,
-      tone,
-      status: 'draft',
-      slideCount: 0,
-      created_at: new Date().toISOString(),
-      generated_at: null,
+    if (!title) {
+      return NextResponse.json({ error: 'Title is required' }, { status: 400 })
+    }
+
+    // @ts-ignore - Supabase type inference occasionally resolves to never for dynamically typed queries
+    const { data: newPresentation, error: insertError } = await supabase
+      .from('presentations')
+      .insert([
+        {
+          user_id: user.id,
+          title,
+          topic,
+          theme,
+          audience,
+          tone,
+          duration,
+          include_images,
+          html_content: '',
+          slide_count: 0,
+          image_count: 0,
+          generation_time_ms: 0,
+          token_usage: { input: 0, output: 0 },
+          status: 'draft',
+        } as any,
+      ])
+      .select()
+      .single()
+
+    if (insertError) {
+      throw insertError
     }
 
     return NextResponse.json(newPresentation, { status: 201 })
   } catch (error) {
     console.error('Failed to create presentation:', error)
-    return NextResponse.json(
-      { error: 'Failed to create presentation' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to create presentation' }, { status: 500 })
   }
 }

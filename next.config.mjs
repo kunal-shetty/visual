@@ -9,8 +9,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  transpilePackages: ['@splinetool/react-spline', '@splinetool/runtime'],
-  serverExternalPackages: ['@google/generative-ai'],
+
 }
 
 export default nextConfig

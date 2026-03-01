@@ -65,7 +65,7 @@ export default function Hero() {
 
         {/* CTA */}
         <Link
-          href="/dashboard/new"
+          href="/dashboard"
           className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-[#0a0a0a] bg-gradient-to-r from-[#00d9ff] to-[#c644ff]"
         >
           Create Your First Presentation <ArrowRight size={18} />
