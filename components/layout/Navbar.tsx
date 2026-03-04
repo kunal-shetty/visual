@@ -33,12 +33,12 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="relative w-8 h-8 rounded-xl overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-500 to-blue-600 transition-all duration-300 group-hover:scale-110" />
+            <div className="absolute inset-0 bg-gradient-to-br from-pink-500 to-purple-600 transition-all duration-300 group-hover:scale-110" />
             <div className="absolute inset-0 flex items-center justify-center">
               <Layers className="w-4 h-4 text-white" />
             </div>
             {/* Pulse ring */}
-            <div className="absolute inset-0 rounded-xl border-2 border-purple-400 opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500" />
+            <div className="absolute inset-0 rounded-xl border-2 border-pink-400 opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500" />
           </div>
           <span className="font-display text-lg font-semibold tracking-tight" style={{ color: 'var(--foreground)' }}>
             Visual<span className="text-gradient-purple">.ai</span>

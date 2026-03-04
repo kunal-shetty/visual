@@ -60,7 +60,7 @@ export default function Hero() {
       <motion.div
         className="absolute top-24 left-[8%] w-[480px] h-[480px] rounded-full blur-[100px] pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(236,72,153,0.35) 0%, transparent 70%)',
           x: mousePos.x * -30,
           y: mousePos.y * -20,
         }}
@@ -70,7 +70,7 @@ export default function Hero() {
       <motion.div
         className="absolute top-48 right-[5%] w-[400px] h-[400px] rounded-full blur-[90px] pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(168,85,247,0.3) 0%, transparent 70%)',
           x: mousePos.x * 25,
           y: mousePos.y * 15,
         }}
@@ -80,7 +80,7 @@ export default function Hero() {
       <motion.div
         className="absolute bottom-20 left-[35%] w-[350px] h-[350px] rounded-full blur-[90px] pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(245,158,11,0.2) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(251,146,60,0.25) 0%, transparent 70%)',
           x: mousePos.x * 20,
           y: mousePos.y * 30,
         }}
@@ -90,7 +90,7 @@ export default function Hero() {
       {/* Orange accent orb */}
       <motion.div
         className="absolute bottom-32 right-[20%] w-[280px] h-[280px] rounded-full blur-[80px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(234,88,12,0.2) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(244,114,182,0.25) 0%, transparent 70%)' }}
         animate={{ scale: [1, 1.1, 1] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
       />
@@ -160,7 +160,7 @@ export default function Hero() {
           >
             <motion.div
               className="w-8 h-8 rounded-full flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, var(--purple), var(--blue))' }}
+              style={{ background: 'linear-gradient(135deg, var(--pink), var(--purple))' }}
               whileHover={{ scale: 1.1 }}
             >
               <Play className="w-3 h-3 text-white fill-current ml-0.5" />
@@ -181,7 +181,7 @@ export default function Hero() {
             'Instant results',
           ].map(badge => (
             <div key={badge} className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--muted-foreground)' }}>
-              <CheckCircle2 className="w-3.5 h-3.5" style={{ color: 'var(--purple)' }} />
+              <CheckCircle2 className="w-3.5 h-3.5" style={{ color: 'var(--pink)' }} />
               {badge}
             </div>
           ))}

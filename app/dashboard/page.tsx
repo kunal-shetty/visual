@@ -14,8 +14,8 @@ import { TEMPLATE_LIST } from '@/lib/templates'
 import { GenerationState } from '@/lib/presentation-types'
 
 const ACCENT_COLORS = [
-  '#8b5cf6', '#3b82f6', '#f59e0b', '#ea580c',
-  '#10b981', '#ec4899', '#06b6d4', '#a78bfa',
+  '#ec4899', '#a855f7', '#fb923c', '#f87171',
+  '#f472b6', '#d8b4fe', '#fdba74', '#fca5a5',
 ]
 
 const ANIMATIONS = ['fade', 'slide', 'zoom', 'none'] as const
@@ -183,7 +183,7 @@ export default function DashboardPage() {
           {/* Token counter */}
           <div
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${isGenerating ? 'token-active' : ''}`}
-            style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.2)', color: 'var(--yellow)' }}
+            style={{ background: 'rgba(251,146,60,0.1)', border: '1px solid rgba(251,146,60,0.2)', color: 'var(--orange)' }}
           >
             <Coins className="w-3 h-3" />
             <span>{gen.tokens.total.toLocaleString()} tokens</span>
@@ -234,9 +234,9 @@ export default function DashboardPage() {
                   background: 'var(--background)',
                   border: '1px solid var(--border)',
                   color: 'var(--foreground)',
-                  caretColor: 'var(--purple)',
+                  caretColor: 'var(--pink)',
                 }}
-                onFocus={e => (e.target.style.borderColor = 'var(--purple)')}
+                onFocus={e => (e.target.style.borderColor = 'var(--pink)')}
                 onBlur={e => (e.target.style.borderColor = 'var(--border)')}
               />
               <div className="absolute bottom-2.5 right-3 text-[10px] font-mono" style={{ color: 'var(--muted-foreground)' }}>
@@ -303,8 +303,8 @@ export default function DashboardPage() {
                   whileTap={{ scale: 0.97 }}
                   className="rounded-xl overflow-hidden transition-all"
                   style={{
-                    border: `2px solid ${template === t.id ? 'var(--purple)' : 'var(--border)'}`,
-                    boxShadow: template === t.id ? '0 0 14px rgba(139,92,246,0.35)' : 'none',
+                    border: `2px solid ${template === t.id ? 'var(--pink)' : 'var(--border)'}`,
+                    boxShadow: template === t.id ? '0 0 14px rgba(236,72,153,0.35)' : 'none',
                   }}
                 >
                   <div className="h-12 flex flex-col justify-end p-2" style={{ background: t.gradient }}>
@@ -358,7 +358,7 @@ export default function DashboardPage() {
                     onChange={e => onChange(e.target.value)}
                     className="w-full rounded-lg text-sm px-3 py-2 pr-8 outline-none cursor-pointer appearance-none transition-all"
                     style={{ background: 'var(--background)', border: '1px solid var(--border)', color: 'var(--foreground)' }}
-                    onFocus={e => (e.target.style.borderColor = 'var(--purple)')}
+                    onFocus={e => (e.target.style.borderColor = 'var(--pink)')}
                     onBlur={e => (e.target.style.borderColor = 'var(--border)')}
                   >
                     {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -377,7 +377,7 @@ export default function DashboardPage() {
               whileHover={!isGenerating && prompt.trim() ? { scale: 1.02, y: -2 } : {}}
               whileTap={!isGenerating && prompt.trim() ? { scale: 0.98 } : {}}
               className="w-full flex items-center justify-center gap-2.5 py-4 rounded-xl font-semibold text-sm text-white relative overflow-hidden disabled:opacity-40 disabled:cursor-not-allowed"
-              style={{ background: 'linear-gradient(135deg, #7c3aed, #2563eb)', boxShadow: !isGenerating && prompt.trim() ? '0 8px 24px rgba(124,58,237,0.4)' : 'none' }}
+              style={{ background: 'linear-gradient(135deg, #ec4899, #a855f7)', boxShadow: !isGenerating && prompt.trim() ? '0 8px 24px rgba(236,72,153,0.4)' : 'none' }}
             >
               {/* Shimmer overlay */}
               {!isGenerating && prompt.trim() && (
@@ -420,27 +420,27 @@ export default function DashboardPage() {
               return (
                 <div key={step.num} className="flex items-center">
                   <div className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all ${isActive ? 'pipeline-step-active' : isDone ? 'pipeline-step-done' : ''}`}
-                    style={{ background: isActive ? 'rgba(139,92,246,0.08)' : isDone ? 'rgba(16,185,129,0.06)' : 'transparent' }}
+                    style={{ background: isActive ? 'rgba(236,72,153,0.08)' : isDone ? 'rgba(168,85,247,0.06)' : 'transparent' }}
                   >
                     <div
                       className="step-icon w-8 h-8 rounded-full border flex items-center justify-center text-xs font-mono transition-all"
                       style={{
-                        borderColor: isDone ? '#10b981' : isActive ? 'var(--purple)' : 'var(--border)',
-                        background:  isDone ? 'rgba(16,185,129,0.12)' : isActive ? 'rgba(139,92,246,0.12)' : 'transparent',
-                        color:       isDone ? '#10b981' : isActive ? 'var(--purple)' : 'var(--muted-foreground)',
+                        borderColor: isDone ? '#a855f7' : isActive ? 'var(--pink)' : 'var(--border)',
+                        background:  isDone ? 'rgba(168,85,247,0.12)' : isActive ? 'rgba(236,72,153,0.12)' : 'transparent',
+                        color:       isDone ? '#a855f7' : isActive ? 'var(--pink)' : 'var(--muted-foreground)',
                       }}
                     >
                       {isDone ? <Check className="w-3.5 h-3.5" /> : isActive ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : step.num}
                     </div>
                     <div className="hidden md:block">
-                      <div className="text-xs font-medium" style={{ color: isDone ? '#10b981' : isActive ? 'var(--purple)' : 'var(--muted-foreground)' }}>
+                      <div className="text-xs font-medium" style={{ color: isDone ? '#a855f7' : isActive ? 'var(--pink)' : 'var(--muted-foreground)' }}>
                         {step.label}
                       </div>
                       <div className="text-[10px]" style={{ color: 'var(--muted-foreground)', opacity: 0.6 }}>{step.desc}</div>
                     </div>
                   </div>
                   {i < 2 && (
-                    <div className="w-10 h-px mx-1 transition-all" style={{ background: isDone ? '#10b98150' : 'var(--border)' }} />
+                    <div className="w-10 h-px mx-1 transition-all" style={{ background: isDone ? 'rgba(168,85,247,0.3)' : 'var(--border)' }} />
                   )}
                 </div>
               )
@@ -464,9 +464,9 @@ export default function DashboardPage() {
                 <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center max-w-sm">
                   <div
                     className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-5"
-                    style={{ background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.2)' }}
+                    style={{ background: 'rgba(236,72,153,0.1)', border: '1px solid rgba(236,72,153,0.2)' }}
                   >
-                    <LayoutTemplate className="w-9 h-9" style={{ color: 'var(--purple)' }} />
+                    <LayoutTemplate className="w-9 h-9" style={{ color: 'var(--pink)' }} />
                   </div>
                   <h3 className="font-display text-2xl font-bold mb-2" style={{ color: 'var(--foreground)' }}>Ready to create</h3>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--muted-foreground)' }}>
@@ -499,17 +499,17 @@ export default function DashboardPage() {
                   <div className="relative w-24 h-24 mx-auto mb-6">
                     <div
                       className="absolute inset-0 rounded-full border-2"
-                      style={{ borderColor: 'rgba(139,92,246,0.15)', animation: 'spin-slow 4s linear infinite' }}
+                      style={{ borderColor: 'rgba(236,72,153,0.15)', animation: 'spin-slow 4s linear infinite' }}
                     />
                     <div
-                      className="absolute inset-2 rounded-full border-2 border-t-[var(--purple)] border-transparent animate-spin"
+                      className="absolute inset-2 rounded-full border-2 border-t-[var(--pink)] border-transparent animate-spin"
                     />
                     <div
-                      className="absolute inset-4 rounded-full border-2 border-b-[var(--yellow)] border-transparent"
+                      className="absolute inset-4 rounded-full border-2 border-b-[var(--orange)] border-transparent"
                       style={{ animation: 'spin 1.5s linear infinite reverse' }}
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <Sparkles className="w-7 h-7" style={{ color: 'var(--purple)' }} />
+                      <Sparkles className="w-7 h-7" style={{ color: 'var(--pink)' }} />
                     </div>
                   </div>
                   <div className="shimmer-text text-lg font-semibold mb-2">
@@ -577,7 +577,7 @@ export default function DashboardPage() {
                           a.click()
                         }}
                         className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs text-white font-semibold"
-                        style={{ background: 'linear-gradient(135deg, var(--purple), var(--blue))', boxShadow: '0 4px 16px rgba(124,58,237,0.35)' }}
+                        style={{ background: 'linear-gradient(135deg, var(--pink), var(--purple))', boxShadow: '0 4px 16px rgba(236,72,153,0.35)' }}
                       >
                         <Download className="w-3.5 h-3.5" /> Download HTML
                       </motion.button>
@@ -587,7 +587,7 @@ export default function DashboardPage() {
                   {/* iframe browser */}
                   <div
                     className="rounded-2xl overflow-hidden"
-                    style={{ border: '1px solid var(--border)', boxShadow: '0 30px 80px rgba(124,58,237,0.15), 0 10px 30px rgba(0,0,0,0.2)' }}
+                    style={{ border: '1px solid var(--border)', boxShadow: '0 30px 80px rgba(236,72,153,0.15), 0 10px 30px rgba(0,0,0,0.2)' }}
                   >
                     <div className="flex items-center gap-1.5 px-4 py-2.5" style={{ background: 'var(--card)', borderBottom: '1px solid var(--border)' }}>
                       <div className="w-2.5 h-2.5 rounded-full bg-red-500/70" />

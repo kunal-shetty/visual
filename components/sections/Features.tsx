@@ -13,72 +13,72 @@ const FEATURES = [
     icon: Brain,
     title: 'Gemini-Powered Pipeline',
     desc: 'Three consecutive AI calls craft your narrative, architect each slide, and render pixel-perfect HTML — all in under 30 seconds.',
-    gradient: 'from-purple-500/20 to-blue-500/10',
-    border: 'rgba(124,58,237,0.2)',
-    iconColor: '#8b5cf6',
+    gradient: 'from-pink-500/20 to-purple-500/10',
+    border: 'rgba(236,72,153,0.2)',
+    iconColor: '#ec4899',
     tag: 'Core AI',
   },
   {
     icon: Layout,
     title: '8 Slide Types',
     desc: 'Cover, section, content, stats, quote, timeline, grid, and closing slides — automatically chosen and mixed for maximum visual impact.',
-    gradient: 'from-blue-500/20 to-purple-500/10',
-    border: 'rgba(59,130,246,0.2)',
-    iconColor: '#3b82f6',
+    gradient: 'from-purple-500/20 to-pink-500/10',
+    border: 'rgba(168,85,247,0.2)',
+    iconColor: '#a855f7',
     tag: 'Design',
   },
   {
     icon: Palette,
     title: '6 Premium Templates',
     desc: 'Corporate, Violet, Editorial, Amber, Minimal, and Carbon. Each with its own typography, color system, and layout personality.',
-    gradient: 'from-yellow-500/20 to-orange-500/10',
-    border: 'rgba(245,158,11,0.2)',
-    iconColor: '#f59e0b',
+    gradient: 'from-orange-500/20 to-pink-500/10',
+    border: 'rgba(251,146,60,0.2)',
+    iconColor: '#fb923c',
     tag: 'Templates',
   },
   {
     icon: ImageIcon,
     title: 'Context Image Upload',
     desc: 'Drop in your diagrams, screenshots, or sketches. Gemini weaves them seamlessly into the slide layout for maximum context.',
-    gradient: 'from-orange-500/20 to-yellow-500/10',
-    border: 'rgba(234,88,12,0.2)',
-    iconColor: '#ea580c',
+    gradient: 'from-purple-500/20 to-orange-500/10',
+    border: 'rgba(168,85,247,0.2)',
+    iconColor: '#c084fc',
     tag: 'Upload',
   },
   {
     icon: Download,
     title: 'Export as HTML',
     desc: 'Download a fully self-contained HTML file — no dependencies, no internet needed. Present anywhere, on any device, forever.',
-    gradient: 'from-purple-500/20 to-pink-500/10',
-    border: 'rgba(124,58,237,0.2)',
-    iconColor: '#a78bfa',
+    gradient: 'from-pink-500/20 to-orange-500/10',
+    border: 'rgba(236,72,153,0.2)',
+    iconColor: '#f472b6',
     tag: 'Export',
   },
   {
     icon: Clock,
     title: 'Lightning Fast',
     desc: 'SSE streaming means you see progress in real-time. No spinning wheels, no waiting — watch each AI layer complete live.',
-    gradient: 'from-blue-500/20 to-cyan-500/10',
-    border: 'rgba(59,130,246,0.2)',
-    iconColor: '#60a5fa',
+    gradient: 'from-purple-500/20 to-pink-500/10',
+    border: 'rgba(168,85,247,0.2)',
+    iconColor: '#d8b4fe',
     tag: 'Speed',
   },
   {
     icon: Zap,
     title: 'Accent & Animation',
     desc: 'Choose from 8 accent colors and 4 animation styles. Fade, slide, zoom, or instant — every presentation feels intentional.',
-    gradient: 'from-yellow-500/20 to-amber-500/10',
-    border: 'rgba(245,158,11,0.2)',
-    iconColor: '#fcd34d',
+    gradient: 'from-orange-500/20 to-pink-500/10',
+    border: 'rgba(251,146,60,0.2)',
+    iconColor: '#fdba74',
     tag: 'Customize',
   },
   {
     icon: Share2,
     title: 'Speaker Notes',
     desc: "Every AI-generated slide comes with speaker notes. Press 'N' during your presentation to reveal them invisibly to your audience.",
-    gradient: 'from-orange-500/20 to-red-500/10',
-    border: 'rgba(234,88,12,0.2)',
-    iconColor: '#fb923c',
+    gradient: 'from-pink-500/20 to-purple-500/10',
+    border: 'rgba(236,72,153,0.2)',
+    iconColor: '#f87171',
     tag: 'Present',
   },
 ]
@@ -93,9 +93,9 @@ export default function Features() {
       {/* Background accent */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-[120px]"
-          style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(circle, rgba(236,72,153,0.12) 0%, transparent 70%)' }} />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-[120px]"
-          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.1) 0%, transparent 70%)' }} />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6" ref={ref}>
@@ -106,7 +106,7 @@ export default function Features() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 badge-yellow px-4 py-1.5 text-xs font-mono tracking-widest uppercase mb-6">
+          <div className="inline-flex items-center gap-2 badge-pink px-4 py-1.5 text-xs font-mono tracking-widest uppercase mb-6">
             <Sparkles className="w-3 h-3" />
             Everything you need
           </div>
