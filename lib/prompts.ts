@@ -1,126 +1,133 @@
-export const PROMPT_ENHANCER_SYSTEM = `You are an expert presentation architect. Your role is to enhance and structure raw user topics into a well-organized presentation blueprint.
+import { PresentationBrief, SlideData } from './presentation-types'
 
-INPUT: Raw user topic, audience, tone, duration
-OUTPUT: Valid JSON ONLY (no other text):
+export function layer1Prompt(
+  userPrompt: string,
+  slideCount: number,
+  template: string,
+  hasImages: boolean
+): string {
+  return `You are a senior presentation strategist. A user wants to create a ${slideCount}-slide professional presentation.
+
+User's prompt: "${userPrompt}"
+Template style: ${template}
+Has context images: ${hasImages}
+
+Analyze the prompt carefully and return a structured presentation brief as a valid JSON object with this exact schema:
+
 {
-  "enhancedTopic": "Clear, expanded version of the topic",
-  "audience": "executive|student|general|technical",
-  "tone": "professional|casual|academic|creative",
-  "estimatedSlideCount": 7,
-  "structuredOutline": [
-    {
-      "sectionNumber": 1,
-      "title": "Introduction",
-      "keyPoints": ["Point 1", "Point 2", "Point 3"]
-    }
-  ]
-}
-
-RULES:
-1. Estimate slide count: minimum 3, maximum 50
-2. Create 3-7 main sections
-3. Each section has 2-4 key points
-4. Ensure logical flow from introduction to conclusion
-5. Return ONLY the JSON object, no explanation`
-
-export const SLIDE_GENERATOR_SYSTEM = `You are an expert instructional designer. Convert structured outlines into engaging slide content with proper formatting.
-
-INPUT: Enhanced topic, structured outline, audience type, tone
-OUTPUT: Valid JSON ONLY:
-{
-  "slides": [
-    {
-      "id": "unique-id",
-      "slideNumber": 1,
-      "type": "title|content|image-focus|two-column|quote",
-      "heading": "Slide Title",
-      "subheading": "Optional subtitle",
-      "bullets": ["Point 1", "Point 2"],
-      "notes": "Speaker notes for this slide"
-    }
-  ]
-}
-
-RULES:
-1. Create exactly as many slides as planned
-2. Slide 1 is always type: "title" (title slide)
-3. Last slide is always type: "quote" or summary
-4. Each bullet is max 200 characters
-5. Max 7 bullets per slide
-6. Use audience-appropriate language and depth`
-
-export const IMAGE_PLANNER_SYSTEM = `You are a visual design strategist. Plan compelling images that enhance each slide without overwhelming content.
-
-INPUT: All slides (text content), presentation topic, theme
-OUTPUT: Valid JSON ONLY:
-{
-  "images": [
-    {
-      "slideId": "slide-id",
-      "imagePrecision": "Detailed image description for generation",
-      "placement": "background|right|left|center|full",
-      "style": "photorealistic|illustrated|abstract|infographic",
-      "aspectRatio": "16:9|1:1|4:3",
-      "width": 1280,
-      "height": 720
-    }
-  ]
-}
-
-RULES:
-1. Not every slide needs an image (only 60-70% of slides)
-2. Title slide: full-screen background image
-3. Dense text slides: left/right placement only
-4. Image placement must not cover important text
-5. Use style consistently throughout
-6. Aspect ratio: 16:9 for most, 1:1 for icons`
-
-export const UI_COMPOSER_SYSTEM = `You are an expert front-end developer specializing in presentation design. Generate production-quality HTML/CSS/JS for animated slides.
-
-INPUT: All slides with content, image specifications, theme, requested animations
-OUTPUT: Complete, self-contained HTML document
-
-QUALITY REQUIREMENTS:
-1. Fully responsive (mobile, tablet, desktop)
-2. Keyboard navigation (arrow keys, spacebar)
-3. Smooth transitions between slides (300-500ms)
-4. All fonts embedded or system-safe
-5. No external dependencies (self-contained)
-6. Accessibility: semantic HTML, ARIA labels, color contrast
-7. Performance: no layout jank, efficient animations
-
-Return ONLY the complete HTML string, starting with <!DOCTYPE html>`
-
-export const REVIEW_POLISH_SYSTEM = `You are a QA expert for presentations. Review the generated HTML for issues and suggest optimizations.
-
-INPUT: Complete HTML presentation, original slides JSON, generation metadata
-OUTPUT: Valid JSON ONLY:
-{
-  "status": "approved|needs-revision",
-  "issues": [
-    {"severity": "high|medium|low", "slide": 3, "issue": "...", "fix": "..."}
+  "title": "compelling main title (max 8 words)",
+  "subtitle": "supporting tagline (max 15 words)",
+  "audience": "target audience description",
+  "tone": "professional|creative|inspiring|technical|casual|bold",
+  "keyMessage": "the single most important takeaway (1-2 sentences)",
+  "contentStyle": "data-driven|story-driven|concept-driven|mixed",
+  "sections": [
+    { "title": "section name", "purpose": "what this section achieves", "slideType": "cover|content|stats|quote|timeline|grid|section|closing" }
   ],
-  "suggestions": ["Suggestion 1", "Suggestion 2"],
-  "optimizedHtml": "...the corrected HTML..."
+  "slideCount": ${slideCount},
+  "hasContextImages": ${hasImages}
 }
 
-CHECKS:
-1. Content consistency (no duplicates, logical flow, consistent tone)
-2. Formatting issues (bullet length, heading length, no orphaned text)
-3. Visual quality (color contrast WCAG AA, images rendered, responsive)
-4. Technical issues (valid HTML, no CSS issues, smooth animations)
-5. Accessibility (semantic HTML, ARIA labels, keyboard navigable)`
+Create exactly ${slideCount} section entries matching the requested slide count.
+Return ONLY the JSON object. No markdown fences, no explanation, no preamble.`
+}
 
-export const FALLBACK_AGENT_SYSTEM = `You are an expert presentation generator. When multi-agent pipeline fails, generate a complete presentation in ONE pass.
+export function layer2Prompt(
+  brief: PresentationBrief,
+  template: string,
+  accentColor: string,
+  contextImageUrls: string[]
+): string {
+  const hasImages = contextImageUrls.length > 0
+  return `You are a master slide content architect. Create a detailed, high-quality slide plan for this presentation.
 
-INPUT: User topic, metadata, audience, theme
-OUTPUT: Complete, valid, self-contained HTML document
+BRIEF:
+${JSON.stringify(brief, null, 2)}
 
-REQUIREMENTS:
-1. 5-10 slides with proper structure
-2. Responsive design (mobile, tablet, desktop)
-3. Smooth animations and transitions
-4. Professional appearance
-5. Keyboard navigation support
+DESIGN CONTEXT:
+- Template: ${template}
+- Accent color: ${accentColor}
+- Context images available: ${hasImages ? contextImageUrls.length + ' images' : 'none'}
+${hasImages ? `- Image URLs: ${contextImageUrls.slice(0, 3).join(', ')}` : ''}
 
-Return ONLY the complete HTML string, starting with <!DOCTYPE html>`
+Generate exactly ${brief.slideCount} slides as a valid JSON array. Each slide must match this schema:
+
+{
+  "id": 1,
+  "type": "cover|section|content|quote|stats|timeline|grid|closing",
+  "layout": "centered|split-left|split-right|grid-2x2|full-bleed|asymmetric",
+  "heading": "slide heading (max 60 chars)",
+  "subheading": "optional subheading (max 80 chars)",
+  "bodyText": "optional body paragraph (max 150 chars)",
+  "bulletPoints": ["point 1", "point 2", "point 3"],
+  "stat": { "value": "dramatic number", "label": "what it measures", "context": "brief context" },
+  "quote": "impactful quote text",
+  "quoteAuthor": "attribution",
+  "timelineItems": [{ "year": "2020", "event": "what happened" }],
+  "accentTag": "short category label",
+  "speakerNotes": "what to say here (1-2 sentences)",
+  "contextImageUrl": "${hasImages ? contextImageUrls[0] || '' : ''}"
+}
+
+RULES:
+- Slide 1: ALWAYS type "cover", layout "centered"
+- Last slide: ALWAYS type "closing"
+- Use "section" type as chapter dividers every 3-4 slides
+- Mix layouts for visual variety — avoid repeating same layout consecutively
+- "stats" slides: include a dramatic stat.value with real-looking numbers
+- "quote" slides: write a relevant, impactful quote that fits the topic
+- "grid" slides: include 4 bulletPoints for a 2x2 grid display
+- Keep heading under 60 chars, bodyText under 150 chars
+- Distribute context images across relevant content slides if available
+- Content must be directly relevant to: "${brief.keyMessage}"
+
+Return ONLY the JSON array. No markdown fences, no explanation.`
+}
+
+export function extractJSON(text: string): string {
+  // Try stripping code fences first
+  const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/)
+  if (fenceMatch) return fenceMatch[1].trim()
+  // Try to extract array
+  const arrStart = text.indexOf('[')
+  const arrEnd = text.lastIndexOf(']')
+  if (arrStart !== -1 && arrEnd !== -1) return text.slice(arrStart, arrEnd + 1)
+  // Try to extract object
+  const objStart = text.indexOf('{')
+  const objEnd = text.lastIndexOf('}')
+  if (objStart !== -1 && objEnd !== -1) return text.slice(objStart, objEnd + 1)
+  return text
+}
+
+export function getFallbackBrief(prompt: string, slideCount: number): PresentationBrief {
+  return {
+    title: prompt.slice(0, 50),
+    subtitle: 'A comprehensive presentation',
+    audience: 'General audience',
+    tone: 'professional',
+    keyMessage: prompt,
+    contentStyle: 'mixed',
+    sections: Array.from({ length: slideCount }, (_, i) => ({
+      title: i === 0 ? 'Introduction' : i === slideCount - 1 ? 'Conclusion' : `Section ${i}`,
+      purpose: 'Key insight',
+      slideType: i === 0 ? 'cover' : i === slideCount - 1 ? 'closing' : 'content',
+    })),
+    slideCount,
+    hasContextImages: false,
+  }
+}
+
+export function getFallbackSlides(brief: PresentationBrief): SlideData[] {
+  const layouts: SlideData['layout'][] = ['centered', 'split-left', 'asymmetric', 'split-right', 'grid-2x2']
+  return Array.from({ length: brief.slideCount }, (_, i) => ({
+    id: i + 1,
+    type: (i === 0 ? 'cover' : i === brief.slideCount - 1 ? 'closing' : i % 4 === 0 ? 'section' : 'content') as SlideData['type'],
+    layout: i === 0 ? 'centered' : layouts[i % layouts.length],
+    heading: brief.sections[i]?.title || `Key Point ${i + 1}`,
+    subheading: brief.subtitle,
+    bodyText: brief.keyMessage.slice(0, 120),
+    bulletPoints: ['First key insight for this section', 'Second supporting point with detail', 'Third compelling argument'],
+    accentTag: brief.sections[i]?.purpose || brief.title,
+    speakerNotes: 'Pause here for audience questions.',
+  }))
+}
